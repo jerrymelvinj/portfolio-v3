@@ -7,17 +7,17 @@ type ToasterProps = React.ComponentProps<typeof Sonner>;
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
-      theme="dark"
+      theme="light"
       className="toaster group"
       toastOptions={{
         classNames: {
           toast:
-            "group toast group-[.toaster]:bg-zinc-900 group-[.toaster]:text-zinc-100 group-[.toaster]:border-zinc-800 group-[.toaster]:shadow-2xl group-[.toaster]:rounded-xl font-sans",
-          description: "group-[.toast]:text-zinc-400 text-xs",
+            "group toast group-[.toaster]:bg-white group-[.toaster]:text-black group-[.toaster]:border-[#e6e6e6] group-[.toaster]:shadow-soft group-[.toaster]:rounded-md font-sans",
+          description: "group-[.toast]:text-black/70 text-xs",
           actionButton:
-            "group-[.toast]:bg-cyan-500 group-[.toast]:text-zinc-950 font-semibold",
+            "group-[.toast]:bg-black group-[.toast]:text-white font-semibold",
           cancelButton:
-            "group-[.toast]:bg-zinc-800 group-[.toast]:text-zinc-400",
+            "group-[.toast]:bg-zinc-800 group-[.toast]:text-black/70",
         },
       }}
       {...props}

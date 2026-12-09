@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { projects } from "@/content/projects";
+import { resources } from "@/content/resources";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.jerrymelvinj.com";
@@ -49,7 +50,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/resources`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
   ];
+
+  // Resources hosted on this domain (internal or proxied)
+  const resourceRoutes: MetadataRoute.Sitemap = resources
+    .filter((r) => r.status === "live" && !r.external)
+    .map((r) => ({
+      url: `${baseUrl}${r.href}`,
+      lastModified: new Date(r.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    }));
 
   // Dynamic Case Studies
   const caseStudyRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
@@ -59,5 +76,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...caseStudyRoutes];
+  return [...staticRoutes, ...resourceRoutes, ...caseStudyRoutes];
 }

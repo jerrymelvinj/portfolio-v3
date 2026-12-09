@@ -1,7 +1,18 @@
+import { resourceMounts } from "./src/content/resource-mounts.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Trailing slashes are normalised in src/middleware.ts instead, so proxied
+  // resources can keep theirs (relative asset paths depend on it).
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return resourceMounts.flatMap(({ slug, origin, entry }) => [
+      { source: `/resources/${slug}/`, destination: `${origin}${entry}` },
+      { source: `/resources/${slug}/:path+`, destination: `${origin}/:path+` },
+    ]);
+  },
   async headers() {
     return [
       {

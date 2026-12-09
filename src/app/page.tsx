@@ -4,6 +4,7 @@ import { CaseStudies } from "@/components/sections/CaseStudies";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Philosophy } from "@/components/sections/Philosophy";
 import { FAQ } from "@/components/sections/FAQ";
+import { ResourcesTeaser } from "@/components/sections/ResourcesTeaser";
 
 // Home Page Schema (WebSite & Person @graph)
 const homeSchema = {
@@ -49,7 +50,7 @@ const homeSchema = {
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col w-full bg-black">
+    <div className="flex w-full flex-col">
       {/* Home Page JSON-LD Schema */}
       <script
         type="application/ld+json"
@@ -60,6 +61,7 @@ export default function HomePage() {
       <CaseStudies />
       <Capabilities />
       <Philosophy />
+      <ResourcesTeaser />
       <FAQ />
     </div>
   );

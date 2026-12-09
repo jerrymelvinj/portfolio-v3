@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Product Designer based in Bengaluru specializing in high-conversion e-commerce checkout architecture, scalable design systems, and human-centered digital experiences.",
     start_url: "/",
     display: "standalone",
-    background_color: "#000000",
-    theme_color: "#000000",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [
       {
         src: "/icon-192.png",
