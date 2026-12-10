@@ -49,12 +49,12 @@ export const resources: Resource[] = [
   },
   {
     slug: "tools-compilation",
-    title: "Tools Compilation",
+    title: "My Design & Build Stack",
     summary:
-      "The hot links and tools I use every week — design-to-web builders, AI code tools, motion, UX research, English writing and music production. Searchable and filterable.",
+      "The 43 tools I rely on to take ideas from Figma tokens to live React and Shopify storefronts — plus my research, writing and audio workflows.",
     category: "Quick tools",
     level: "All levels",
-    format: "Tools directory",
+    format: "Curated stack",
     topics: ["Design tools", "AI builders", "Research", "Music"],
     // Served from the tools-compilation project via the rewrite in next.config.mjs
     href: "/tools-compilation",
