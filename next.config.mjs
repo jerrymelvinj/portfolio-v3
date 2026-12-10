@@ -1,7 +1,26 @@
+// Tools Compilation is a separate Vercel project (github.com/jerrymelvinj/tools-compilation)
+// built with basePath "/tools-compilation" and served here as a multi-zone.
+// Set TOOLS_COMPILATION_ORIGIN in Vercel if its production domain differs.
+const toolsCompilationOrigin = (
+  process.env.TOOLS_COMPILATION_ORIGIN || "https://tools-compilation.vercel.app"
+).replace(/\/$/, "");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async rewrites() {
+    return [
+      {
+        source: "/tools-compilation",
+        destination: `${toolsCompilationOrigin}/tools-compilation`,
+      },
+      {
+        source: "/tools-compilation/:path*",
+        destination: `${toolsCompilationOrigin}/tools-compilation/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {
