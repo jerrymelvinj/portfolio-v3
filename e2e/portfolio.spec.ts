@@ -56,13 +56,13 @@ test.describe("Resources", () => {
     await page.getByRole("button", { name: /^Education/ }).click();
     await expect(page.getByRole("button", { name: /^Education/ })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByText(/Showing \d+ of \d+/)).toBeVisible();
-    await expect(page.getByRole("link", { name: /Tools Compilation/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /My Design & Build Stack/ })).toHaveCount(0);
   });
 
-  test("Tools Compilation is a quick tool that opens in a new tab", async ({ page }) => {
+  test("My Design & Build Stack is a quick tool that opens in a new tab", async ({ page }) => {
     await page.goto("/resources");
     await page.getByRole("button", { name: /^Quick tools/ }).click();
-    const card = page.getByRole("link", { name: /Tools Compilation/ });
+    const card = page.getByRole("link", { name: /My Design & Build Stack/ });
     await expect(card).toHaveAttribute("href", "/tools-compilation");
     await expect(card).toHaveAttribute("target", "_blank");
   });
