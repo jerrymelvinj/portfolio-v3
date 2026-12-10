@@ -2,128 +2,129 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Studio Multi-Pop — light "Paper" theme */
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
-
-    --card: 0 0% 3%;
-    --card-foreground: 0 0% 100%;
-
-    --popover: 0 0% 3%;
-    --popover-foreground: 0 0% 100%;
-
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
-
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 0 0% 12%;
-    --muted-foreground: 0 0% 60%;
-
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 14%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 100%;
-
-    --radius: 0.5rem;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 60 14% 97%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 60 14% 97%;
+    --muted-foreground: 0 0% 32%;
+    --accent: 60 14% 97%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 0%;
+    --radius: 24px;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
-  
+
   html {
-    @apply bg-black text-white antialiased;
-    scroll-behavior: auto; /* Handled smoothly by Lenis */
-    color-scheme: dark;
+    @apply bg-canvas text-ink antialiased;
+    scroll-behavior: auto; /* Lenis handles smooth scrolling */
+    color-scheme: light;
   }
 
   body {
-    @apply bg-black text-white antialiased selection:bg-white selection:text-black;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply bg-canvas text-ink font-sans text-body antialiased selection:bg-block-lilac selection:text-ink;
+    font-kerning: normal;
+    font-feature-settings: "kern";
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  :focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 3px;
+  }
 }
 
-/* Hardware acceleration to prevent scroll blink/flicker */
+@layer components {
+  /* Layout shell */
+  .smp-container {
+    @apply mx-auto w-full max-w-content px-6 md:px-12;
+  }
+
+  /* Mono taxonomy: eyebrows and captions only */
+  .smp-eyebrow {
+    @apply font-mono text-eyebrow-sm uppercase md:text-eyebrow;
+  }
+  .smp-caption {
+    @apply font-mono text-caption uppercase;
+  }
+
+  /* Pills, always */
+  .smp-btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-pill px-5 py-2.5 font-sans text-body-sm font-medium transition-transform duration-150 active:scale-[0.98] md:text-button md:font-medium;
+  }
+  .smp-btn-primary {
+    @apply smp-btn bg-ink text-canvas;
+  }
+  .smp-btn-secondary {
+    @apply smp-btn bg-canvas text-ink ring-1 ring-inset ring-hairline;
+  }
+  .smp-btn-ghost {
+    @apply smp-btn bg-transparent px-3 text-ink hover:bg-surface-soft;
+  }
+  .smp-btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-soft text-ink transition-transform active:scale-[0.96];
+  }
+
+  /* Hairline card (elevation 1) */
+  .smp-card {
+    @apply rounded-lg border border-hairline bg-canvas;
+  }
+
+  /* Chips */
+  .smp-chip {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-hairline bg-canvas px-2.5 py-1 text-[13px] font-book leading-tight text-ink;
+  }
+
+  /* Colour block section (elevation 0, no shadow) */
+  .smp-block {
+    @apply rounded-lg p-6 text-ink md:rounded-xl md:p-12;
+  }
+}
+
+/* Hardware acceleration to prevent scroll flicker */
 .gpu-layer {
   transform: translateZ(0);
   backface-visibility: hidden;
-  perspective: 1000px;
 }
 
-/* Subtle architectural grid lines if desired */
-.bg-grid-subtle {
-  background-size: 60px 60px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-/* Custom marquee animation */
+/* Marquee strip */
 @keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
-
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 24s linear infinite;
+  animation: marquee 40s linear infinite;
 }
-
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Horizontal infinite auto-scroll loop for mobile capabilities */
-@keyframes marquee-horizontal {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
 }
 
-.animate-marquee-horizontal {
-  display: flex;
-  width: max-content;
-  animation: marquee-horizontal 28s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee-horizontal:hover,
-.animate-marquee-horizontal:active {
-  animation-play-state: paused;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #404040;
-}
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #ffffff; }
+::-webkit-scrollbar-thumb { background: #e6e6e6; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #cfcfcf; }

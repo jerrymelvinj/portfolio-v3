@@ -2,81 +2,108 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/content/site-config";
 import { Logo } from "@/components/ui/Logo";
-import { ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const navLinks = [
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "About" },
+  { href: "/resources", label: "Resources", match: "/resources" },
+  { href: "/blog", label: "Writing", match: "/blog" },
+];
 
 export function Navbar() {
-  const [bengaluruTime, setBengaluruTime] = React.useState<string>("");
+  const pathname = usePathname();
+  const [open, setOpen] = React.useState(false);
+  const [time, setTime] = React.useState<string>("");
 
   React.useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString("en-US", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
-      });
-      setBengaluruTime(timeStr);
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 10000);
-    return () => clearInterval(interval);
+    const update = () =>
+      setTime(
+        new Date().toLocaleTimeString("en-US", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        })
+      );
+    update();
+    const id = setInterval(update, 10000);
+    return () => clearInterval(id);
   }, []);
 
+  // Close the mobile menu on navigation
+  React.useEffect(() => setOpen(false), [pathname]);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-black/85 backdrop-blur-md border-b border-white/10 transition-colors">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
-        {/* Brand with Official Signature Logo */}
-        <Link
-          href="/"
-          className="group flex items-center gap-3.5 text-white transition-opacity hover:opacity-80"
-        >
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-700/80 group-hover:border-white transition-colors">
-            <Logo size={22} className="w-5 h-5 text-white" />
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="font-extrabold text-sm sm:text-base tracking-tight uppercase">
-              {siteConfig.name}
-            </span>
-            <span className="text-neutral-600 hidden sm:inline-block">/</span>
-            <span className="text-neutral-400 text-xs tracking-wider uppercase hidden sm:inline-block font-mono">
-              Product Designer
-            </span>
-          </div>
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur-md">
+      <div className="smp-container flex h-16 items-center justify-between md:h-[72px]">
+        <Link href="/" className="group flex items-center gap-3" aria-label={`${siteConfig.name} — home`}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-canvas transition-transform group-hover:-rotate-6">
+            <Logo size={24} className="h-6 w-6" />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="text-body-sm font-semibold tracking-tight">{siteConfig.name}</span>
+            <span className="smp-caption mt-1 hidden sm:block">Product Designer · BLR {time || "IST"}</span>
+          </span>
         </Link>
 
-        {/* Center Live Bengaluru Time */}
-        <div className="hidden lg:flex items-center gap-2 text-xs font-mono text-neutral-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-          <span>BLR {bengaluruTime || "09:38 AM IST"}</span>
-        </div>
-
-        {/* Navigation items & CTA */}
-        <nav className="flex items-center gap-6 sm:gap-8 text-xs font-mono tracking-wider uppercase">
-          <Link
-            href="/#work"
-            className="text-neutral-400 hover:text-white transition-colors"
-          >
-            Work
-          </Link>
-          <Link
-            href="/#about"
-            className="text-neutral-400 hover:text-white transition-colors"
-          >
-            About
-          </Link>
-          <a
-            href={siteConfig.socials.email}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-all"
-          >
-            <span>Let&apos;s Talk</span>
-            <ArrowUpRight className="w-3 h-3" />
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => {
+            const active = link.match ? pathname?.startsWith(link.match) : false;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "rounded-pill px-4 py-2 text-body-sm font-medium transition-colors hover:bg-surface-soft",
+                  active && "bg-surface-soft"
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+          <a href={siteConfig.socials.email} className="smp-btn-primary ml-3 !min-h-[40px] !px-5 !py-2 !text-body-sm">
+            Let&apos;s talk
           </a>
         </nav>
+
+        <button
+          type="button"
+          className="smp-btn-icon md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
+
+      {open && (
+        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-hairline bg-canvas md:hidden">
+          <div className="smp-container flex flex-col gap-1 py-4">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-3 py-3 text-body-lg font-medium hover:bg-surface-soft"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <a href={siteConfig.socials.email} className="smp-btn-primary mt-3 w-full">
+              Let&apos;s talk
+            </a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

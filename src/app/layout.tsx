@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -7,14 +7,20 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Toaster } from "@/components/ui/sonner";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -40,7 +46,7 @@ export const metadata: Metadata = {
     "WCAG 2.1 AAA Accessibility",
     "Frontend UI Engineering",
     "Next.js Portfolio",
-    "xhulia.com inspired portfolio",
+    "Free UI/UX Resources",
   ],
   authors: [{ name: "Jerry Melvin J", url: "https://www.jerrymelvinj.com" }],
   creator: "Jerry Melvin J",
@@ -97,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} dark bg-black`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} bg-canvas`}>
       <head>
         {/* Google tag (gtag.js) */}
         <script
@@ -120,12 +126,12 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.webmanifest" />
         <JsonLd />
       </head>
-      <body className="min-h-screen bg-black text-white font-sans antialiased flex flex-col justify-between selection:bg-white selection:text-black">
+      <body className="min-h-screen bg-canvas text-ink font-sans antialiased flex flex-col justify-between">
         <SmoothScrollProvider>
           <Navbar />
           <main className="flex-1 w-full">{children}</main>
           <Footer />
-          <Toaster position="bottom-right" theme="dark" />
+          <Toaster position="bottom-right" theme="light" />
         </SmoothScrollProvider>
       </body>
     </html>

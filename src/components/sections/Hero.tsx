@@ -1,142 +1,89 @@
 "use client";
 
 import * as React from "react";
-import { siteConfig } from "@/content/site-config";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { siteConfig } from "@/content/site-config";
+
+const notes = [
+  { text: "Checkout flows people finish", tag: "E-commerce", bg: "bg-block-mint", rotate: -2 },
+  { text: "Design systems that scale", tag: "Systems", bg: "bg-block-lime", rotate: 1.5 },
+  { text: "Designed in Figma, shipped in code", tag: "Design + code", bg: "bg-block-cream", rotate: -1 },
+  { text: "Accessible by default", tag: "WCAG 2.1", bg: "bg-block-pink", rotate: 2 },
+];
 
 export function Hero() {
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 400], [1, 0.25]);
-
-  // Framer Motion Staggered Mask Reveal
-  const lineVariants = {
-    hidden: { y: "115%", opacity: 0 },
-    visible: (custom: number) => ({
-      y: "0%",
-      opacity: 1,
-      transition: {
-        duration: 0.9,
-        ease: [0.16, 1, 0.3, 1],
-        delay: 0.15 + custom * 0.12,
-      },
-    }),
-  };
-
-  const fadeUpVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (custom: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1],
-        delay: 0.45 + custom * 0.1,
-      },
-    }),
-  };
+  const reduce = useReducedMotion();
+  const ease = [0.16, 1, 0.3, 1] as const;
+  // Always animate to the visible state (SSR renders the initial frame); reduced motion just makes it instant.
+  const fade = (delay: number) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: reduce ? { duration: 0 } : { duration: 0.8, ease, delay },
+  });
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-[90vh] flex flex-col justify-between pt-32 sm:pt-40 pb-16 px-6 sm:px-8 lg:px-12 bg-black border-b border-neutral-800"
-    >
-      <motion.div style={{ opacity }} className="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center transform-gpu">
-        {/* Semantic, High-Contrast Hero Headline (H1) */}
-        <div className="space-y-2 sm:space-y-3">
-          <div className="overflow-hidden">
-            <motion.div
-              custom={0}
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              <span className="text-xs sm:text-sm font-mono uppercase tracking-widest text-neutral-500 block mb-3">
-                Product Designer &amp; UI/UX Specialist • Bengaluru, India
-              </span>
-            </motion.div>
-          </div>
+    <section id="hero" className="relative pt-28 md:pt-40">
+      <div className="smp-container">
+        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <motion.p {...fade(0)} className="smp-eyebrow mb-6">
+              Product Designer — Bengaluru, India
+            </motion.p>
 
-          <div className="overflow-hidden">
             <motion.h1
-              custom={1}
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.75rem] font-black tracking-tighter uppercase text-white leading-[0.92]"
+              {...fade(0.08)}
+              className="text-[44px] font-book leading-[1.02] tracking-[-1px] sm:text-display-lg md:text-display-xl"
             >
-              Hi, I&apos;m Jerry Melvin J.
+              Hi, I&apos;m <span className="whitespace-nowrap">Jerry Melvin J.</span>{" "}
+              <span className="block">I design complex digital products.</span>
             </motion.h1>
-          </div>
 
-          <div className="overflow-hidden">
-            <motion.div
-              custom={2}
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
-              className="text-3xl sm:text-5xl md:text-6xl lg:text-[5rem] font-bold tracking-tight text-neutral-400 leading-[0.98]"
-            >
-              I design complex digital products.
+            <motion.p {...fade(0.18)} className="mt-8 max-w-2xl text-body-lg md:text-subhead">
+              I untangle e-commerce journeys — from product listing to payment — and build the design
+              systems and front-end code that keep them simple.
+            </motion.p>
+
+            <motion.div {...fade(0.26)} className="mt-10 flex flex-wrap gap-3">
+              <Link href="/#work" className="smp-btn-primary">
+                See selected work
+                <ArrowDown className="h-4 w-4" aria-hidden />
+              </Link>
+              <Link href="/resources" className="smp-btn-secondary">
+                Free UX resources
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Link>
             </motion.div>
           </div>
-        </div>
 
-        {/* Sub-headline & Bio snippet */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          <motion.div
-            custom={3}
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            className="md:col-span-8 space-y-4"
-          >
-            <p className="text-lg sm:text-2xl text-neutral-300 font-normal leading-relaxed max-w-3xl">
-              Specializing in high-conversion e-commerce checkout architecture, scalable design systems, and human-centered digital experiences.
-            </p>
-            <p className="text-sm sm:text-base text-neutral-500 font-normal leading-relaxed max-w-2xl font-mono">
-              Proven commercial impact across Healthcare E-Commerce, Multi-Channel Auth, and Regional UAE Logistics.
-            </p>
-          </motion.div>
-
-          <motion.div
-            custom={4}
-            variants={fadeUpVariants}
-            initial="hidden"
-            animate="visible"
-            className="md:col-span-4 flex flex-col sm:flex-row md:flex-col gap-4 md:items-end justify-center"
-          >
-            <Link
-              href="#work"
-              className="group inline-flex items-center justify-between gap-4 px-6 py-4 bg-white text-black font-extrabold uppercase text-xs tracking-wider rounded-none hover:bg-neutral-200 transition-colors w-full sm:w-auto"
-            >
-              <span>Explore Selected Work</span>
-              <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-1" />
-            </Link>
-            <a
-              href={siteConfig.socials.email}
-              className="group inline-flex items-center justify-between gap-4 px-6 py-4 border border-neutral-700 bg-black text-white font-extrabold uppercase text-xs tracking-wider rounded-none hover:border-white transition-colors w-full sm:w-auto"
-            >
-              <span>jerrymelvinj@gmail.com</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      {/* Proof Metric Strip */}
-      <div className="max-w-7xl mx-auto w-full mt-12 pt-6 border-t border-neutral-800/80 grid grid-cols-2 sm:grid-cols-4 gap-6">
-        {siteConfig.stats.map((stat, i) => (
-          <div key={i} className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-black font-mono tracking-tight text-white">
-              {stat.value}
-            </div>
-            <div className="text-xs font-mono uppercase text-neutral-500 tracking-wider">
-              {stat.label}
-            </div>
+          {/* Sticky-note cluster: the four things I'm hired for */}
+          <div className="hidden grid-cols-2 gap-5 lg:col-span-4 lg:grid" aria-label="What I focus on">
+            {notes.map((note, i) => (
+              <motion.div
+                key={note.text}
+                initial={{ opacity: 0, y: 30, rotate: 0 }}
+                animate={{ opacity: 1, y: 0, rotate: note.rotate }}
+                transition={reduce ? { duration: 0 } : { duration: 0.7, ease, delay: 0.3 + i * 0.08 }}
+                whileHover={reduce ? undefined : { rotate: 0, y: -4 }}
+                className={`${note.bg} flex min-h-[150px] flex-col justify-between rounded-sm p-4`}
+              >
+                <p className="text-[19px] font-semibold leading-[1.25] tracking-[-0.2px]">{note.text}</p>
+                <span className="smp-caption">{note.tag}</span>
+              </motion.div>
+            ))}
           </div>
-        ))}
+        </div>
+
+        {/* Proof strip */}
+        <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-hairline bg-hairline md:mt-24 md:grid-cols-4">
+          {siteConfig.stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse bg-canvas p-5 md:p-6">
+              <dt className="smp-caption mt-3 block">{stat.label}</dt>
+              <dd className="text-[22px] font-book leading-none tracking-[-0.4px] sm:text-[28px] md:text-[36px]">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
