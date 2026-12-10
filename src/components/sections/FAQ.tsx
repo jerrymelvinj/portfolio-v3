@@ -1,56 +1,43 @@
 "use client";
 
 import * as React from "react";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import { Plus } from "lucide-react";
 import { faqItems } from "@/content/faq";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-24 px-6 sm:px-8 lg:px-12 bg-black border-b border-neutral-800">
-      <div className="max-w-4xl mx-auto space-y-12">
-        {/* Header */}
-        <div className="space-y-3 text-center sm:text-left border-b border-neutral-800 pb-8">
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-500">
-            Design Consulting &amp; Technical FAQ
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white">
-            Technical Specializations &amp; Engagement Model.
-          </h2>
-        </div>
+    <section id="faq" className="scroll-mt-20 pt-section">
+      <div className="smp-container">
+        <div className="smp-block bg-block-lime">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="smp-eyebrow mb-4">FAQ</p>
+              <h2 className="text-[36px] font-book leading-[1.08] tracking-[-0.7px] md:text-[48px]">
+                Questions, answered.
+              </h2>
+              <p className="mt-4 text-body">How I work, where I work from, and what I bring to a team.</p>
+            </div>
 
-        {/* Accordion */}
-        <div className="space-y-2">
-          <Accordion type="single" collapsible defaultValue="faq-1" className="w-full">
-            {faqItems.map((item, idx) => {
-              const num = String(idx + 1).padStart(2, "0");
-              return (
-                <AccordionItem
-                  key={item.id}
-                  value={item.id}
-                  className="border-b border-neutral-800 py-2"
-                >
-                  <AccordionTrigger className="text-left font-bold text-base sm:text-lg text-white hover:text-neutral-300 py-4 transition-colors">
-                    <span className="flex items-center gap-4">
-                      <span className="text-xs font-mono text-neutral-500">
-                        [{num}]
-                      </span>
-                      <span>{item.question}</span>
-                    </span>
-                  </AccordionTrigger>
-                  <AccordionContent className="pb-6">
-                    <p className="text-neutral-400 pl-8 text-sm sm:text-base leading-relaxed font-mono">
-                      {item.answer}
-                    </p>
-                  </AccordionContent>
-                </AccordionItem>
-              );
-            })}
-          </Accordion>
+            <AccordionPrimitive.Root type="single" collapsible defaultValue="faq-1" className="space-y-2 lg:col-span-8">
+              {faqItems.map((item) => (
+                <AccordionPrimitive.Item key={item.id} value={item.id} className="rounded-md bg-canvas">
+                  <AccordionPrimitive.Header>
+                    <AccordionPrimitive.Trigger className="group flex w-full items-center justify-between gap-6 px-5 py-4 text-left text-body font-semibold md:px-6 md:py-5 md:text-body-lg md:font-semibold">
+                      {item.question}
+                      <Plus
+                        className="h-5 w-5 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-45"
+                        aria-hidden
+                      />
+                    </AccordionPrimitive.Trigger>
+                  </AccordionPrimitive.Header>
+                  <AccordionPrimitive.Content className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+                    <p className="max-w-2xl px-5 pb-5 text-body-sm md:px-6 md:pb-6 md:text-body">{item.answer}</p>
+                  </AccordionPrimitive.Content>
+                </AccordionPrimitive.Item>
+              ))}
+            </AccordionPrimitive.Root>
+          </div>
         </div>
       </div>
     </section>

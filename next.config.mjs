@@ -1,24 +1,27 @@
+import { resourceMounts } from "./src/content/resource-mounts.mjs";
+
 // Tools Compilation is a separate Vercel project (github.com/jerrymelvinj/tools-compilation)
 // built with basePath "/tools-compilation" and served here as a multi-zone.
 // Set TOOLS_COMPILATION_ORIGIN in Vercel if its production domain differs.
 const toolsCompilationOrigin = (
-  process.env.TOOLS_COMPILATION_ORIGIN || "https://tools-compilation.vercel.app"
+  process.env.TOOLS_COMPILATION_ORIGIN || "https://tools-compilation-jerry-task.vercel.app"
 ).replace(/\/$/, "");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Trailing slashes are normalised in src/middleware.ts instead, so proxied
+  // resources can keep theirs (relative asset paths depend on it).
+  skipTrailingSlashRedirect: true,
   async rewrites() {
     return [
-      {
-        source: "/tools-compilation",
-        destination: `${toolsCompilationOrigin}/tools-compilation`,
-      },
-      {
-        source: "/tools-compilation/:path*",
-        destination: `${toolsCompilationOrigin}/tools-compilation/:path*`,
-      },
+      ...resourceMounts.flatMap(({ slug, origin, entry }) => [
+        { source: `/resources/${slug}/`, destination: `${origin}${entry}` },
+        { source: `/resources/${slug}/:path+`, destination: `${origin}/:path+` },
+      ]),
+      { source: "/tools-compilation", destination: `${toolsCompilationOrigin}/tools-compilation` },
+      { source: "/tools-compilation/:path*", destination: `${toolsCompilationOrigin}/tools-compilation/:path*` },
     ];
   },
   async headers() {
