@@ -202,7 +202,7 @@ function getCaseStudySchema(project: NonNullable<ReturnType<typeof findProject>>
       },
       headline: "Eliminating Onboarding Friction via Multi-Channel Identity Architecture",
       description:
-        "Architected a frictionless multi-channel identity system decoupling traditional account creation barriers from the purchase journey, reducing onboarding latency by 78%.",
+        "Designed a passwordless sign-in for OMRON's store (phone OTP over WhatsApp or SMS, Google One-Tap, and passkeys) so older shoppers and caregivers can check out without creating or remembering a password.",
       url: "https://www.jerrymelvinj.com/work/multichannel-identity-architecture",
       author: {
         "@type": "Person",

@@ -40,6 +40,6 @@ export const siteConfig = {
     { label: "Design Systems & Architecture", value: "4+ Yrs" },
     { label: "Multi-Regional Reviews", value: "IN • US • JP" },
     { label: "Full Funnel Scope", value: "PLP → Pay" },
-    { label: "Accessibility Benchmark", value: "WCAG AAA" },
+    { label: "Accessibility Target", value: "WCAG AAA" },
   ],
 };

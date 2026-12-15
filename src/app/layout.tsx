@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "Jerry Melvin J",
     "Product Designer",
     "UI/UX Specialist",
-    "Senior Product Designer Bengaluru",
+    "Product Designer Bengaluru",
     "E-Commerce Checkout Architecture",
     "Conversion Rate Optimization (CRO)",
     "Design Systems Architecture",
