@@ -72,6 +72,10 @@ const nextConfig = {
         statusCode: 301,
       },
 
+      // Case-study index lives at /case-studies; /work and /case-study had no index page.
+      { source: "/work", destination: "/case-studies", statusCode: 301 },
+      { source: "/case-study", destination: "/case-studies", statusCode: 301 },
+
       // 1. E-Commerce Checkout Architecture
       {
         source: "/work/omron",

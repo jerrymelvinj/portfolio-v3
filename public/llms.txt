@@ -1,0 +1,21 @@
+# Jerry Melvin J — Product Designer, Bengaluru
+
+> Product designer in Bengaluru, India, who designs e-commerce journeys (product listing, product pages, cart, checkout, payment) and builds the front-end in React, Next.js and Tailwind CSS. Background in English literature and teaching graphic design.
+
+## Case studies
+- [All case studies](https://www.jerrymelvinj.com/case-studies): index of every project
+- [OMRON Healthcare brandshop redesign](https://www.jerrymelvinj.com/work/ecommerce-checkout-architecture): shopping journey from listing to payment, reviewed by India, US and Japan teams
+- [Passwordless sign-in for older shoppers](https://www.jerrymelvinj.com/work/multichannel-identity-architecture): WhatsApp/SMS OTP, Google One-Tap and passkeys; 60px touch targets, 7:1 contrast spec
+- [Gulf address capture](https://www.jerrymelvinj.com/work/gulf-ecommerce-logistics-ux): map pin-drop, Makani number and landmark entry, Arabic/English RTL
+- [Eden & Blooms studio site](https://www.jerrymelvinj.com/work/event-decor-studio-experience): designed in Figma, built in Next.js, deployed on Vercel
+
+## Resources
+- [Free UI/UX resources](https://www.jerrymelvinj.com/resources): beginner UI/UX course and a curated tool stack
+
+## Contact
+- [Contact page](https://www.jerrymelvinj.com/contact)
+- Email: jerrymelvinj@gmail.com
+- LinkedIn: https://www.linkedin.com/in/jerrymelvinjm/
+
+## Notes
+- Case studies report design changes, not business metrics: post-launch analytics were not shared, so no outcome percentages are claimed.

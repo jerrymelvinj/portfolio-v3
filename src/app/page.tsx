@@ -5,6 +5,7 @@ import { Capabilities } from "@/components/sections/Capabilities";
 import { Philosophy } from "@/components/sections/Philosophy";
 import { FAQ } from "@/components/sections/FAQ";
 import { ResourcesTeaser } from "@/components/sections/ResourcesTeaser";
+import { faqItems } from "@/content/faq";
 
 // Home Page Schema (WebSite & Person @graph)
 const homeSchema = {
@@ -44,6 +45,16 @@ const homeSchema = {
         "WCAG AAA Accessibility",
         "Frontend Engineering",
       ],
+    },
+    {
+      // Mirrors the visible FAQ section exactly (same source), as Google requires for FAQPage markup.
+      "@type": "FAQPage",
+      "@id": "https://www.jerrymelvinj.com/#faq",
+      "mainEntity": faqItems.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+      })),
     },
   ],
 };

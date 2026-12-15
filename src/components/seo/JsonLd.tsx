@@ -7,7 +7,7 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Selected Product Design & Architecture Case Studies | Jerry Melvin J",
-    url: `${siteConfig.url}/#work`,
+    url: `${siteConfig.url}/case-studies`,
     description:
       "Detailed case studies on e-commerce checkout overhauls, multi-channel authentication, geospatial address infrastructure, and high-performance production design systems.",
     isPartOf: {
