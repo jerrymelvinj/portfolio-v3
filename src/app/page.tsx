@@ -29,7 +29,7 @@ const homeSchema = {
       "url": "https://www.jerrymelvinj.com/",
       "image": "https://www.jerrymelvinj.com/Logo.svg",
       "description":
-        "Bengaluru-based Senior Product Designer and UI/UX Specialist specializing in high-conversion e-commerce checkout architecture, multi-regional product strategy, and design systems.",
+        "Bengaluru-based Product Designer and UI/UX Specialist specializing in high-conversion e-commerce checkout architecture, multi-regional product strategy, and design systems.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Bengaluru",

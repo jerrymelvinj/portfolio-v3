@@ -33,7 +33,7 @@ export const faqItems: FAQItem[] = [
     id: "faq-5",
     question: "Do you write production frontend code in addition to UI/UX design?",
     answer:
-      "Yes! As a hybrid Senior Product Designer & UI Engineer, I write clean, maintainable Next.js, React, TypeScript, and Tailwind CSS code. This eliminates the traditional design-to-engineering translation friction and guarantees high-fidelity micro-interactions and accessibility in production.",
+      "Yes! As a hybrid Product Designer & UI Engineer, I write clean, maintainable Next.js, React, TypeScript, and Tailwind CSS code. This eliminates the traditional design-to-engineering translation friction and guarantees high-fidelity micro-interactions and accessibility in production.",
     category: "Engineering",
   },
 ];
