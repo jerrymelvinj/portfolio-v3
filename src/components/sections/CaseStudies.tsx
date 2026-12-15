@@ -112,25 +112,45 @@ function Visual({ project }: { project: Project }) {
   }
 }
 
-export function CaseStudies() {
+/** Strongest work, shown on the homepage. Everything else lives on /case-studies. */
+export const featuredProjectIds = ["omron-checkout", "eden-blooms"];
+
+interface CaseStudiesProps {
+  /** "home" shows featured projects under an H2; "index" shows every project with no header (the page owns the H1). */
+  variant?: "home" | "index";
+}
+
+export function CaseStudies({ variant = "home" }: CaseStudiesProps) {
   const reduce = useReducedMotion();
+  const isHome = variant === "home";
+  const list = isHome ? projects.filter((p) => featuredProjectIds.includes(p.id)) : projects;
+  // Card titles sit under the section H2 on the homepage, directly under the page H1 on /case-studies.
+  const Heading = isHome ? "h3" : "h2";
 
   return (
-    <section id="work" className="scroll-mt-20 pt-section">
+    <section id={isHome ? "work" : undefined} className={isHome ? "scroll-mt-20 pt-section" : "pt-10 md:pt-14"}>
       <div className="smp-container">
-        <header className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
-          <div>
-            <p className="smp-eyebrow mb-4">Selected work · 2023 — 2024</p>
-            <h2 className="text-[40px] font-book leading-[1.05] tracking-[-0.8px] md:text-display-lg">Case studies.</h2>
-          </div>
-          <p className="max-w-md text-body">
-            Four projects across healthcare e-commerce, identity, Gulf logistics, and a studio site I designed and
-            built end to end.
-          </p>
-        </header>
+        {isHome && (
+          <header className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
+            <div>
+              <p className="smp-eyebrow mb-4">Featured case studies</p>
+              <h2 className="text-[40px] font-book leading-[1.05] tracking-[-0.8px] md:text-display-lg">Case studies.</h2>
+            </div>
+            <div className="max-w-md">
+              <p className="text-body">
+                A healthcare store redesigned from listing to payment, and a studio site I designed and built end to
+                end.
+              </p>
+              <Link href="/case-studies" className="smp-btn-secondary mt-5 !min-h-[40px] !py-2 !text-body-sm">
+                See all {projects.length} case studies
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+          </header>
+        )}
 
         <div className="space-y-6 md:space-y-8">
-          {projects.map((project, index) => {
+          {list.map((project, index) => {
             const n = String(index + 1).padStart(2, "0");
             const metric = project.impactMetrics[0];
             return (
@@ -146,7 +166,7 @@ export function CaseStudies() {
                   <div>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                       <span className="smp-caption">
-                        {n} / {String(projects.length).padStart(2, "0")}
+                        {n} / {String(list.length).padStart(2, "0")}
                       </span>
                       <span className="smp-caption">·</span>
                       <span className="smp-caption">{project.client}</span>
@@ -154,14 +174,14 @@ export function CaseStudies() {
                       <span className="smp-caption">{project.year}</span>
                     </div>
 
-                    <h3 className="mt-5 text-[26px] font-semibold leading-[1.2] tracking-[-0.4px] md:text-[32px]">
+                    <Heading className="mt-5 text-[26px] font-semibold leading-[1.2] tracking-[-0.4px] md:text-[32px]">
                       <Link
                         href={`/work/${project.slug}`}
                         className="after:absolute after:inset-0 after:z-10 after:rounded-xl focus-visible:outline-none"
                       >
                         {shortTitle[project.id] ?? project.title}
                       </Link>
-                    </h3>
+                    </Heading>
                     <p className="mt-4 max-w-2xl text-body">{project.subtitle}</p>
 
                     <ul className="mt-6 flex flex-wrap gap-2" aria-label="Focus areas">

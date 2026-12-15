@@ -297,11 +297,11 @@ export default async function CaseStudyPage({ params }: Props) {
         {/* Top Sticky Breadcrumb Bar */}
         <div className="flex items-center justify-between pb-6 border-b border-neutral-200 text-xs">
           <Link
-            href="/#work"
+            href="/case-studies"
             className="group inline-flex items-center gap-2 text-neutral-600 hover:text-ink transition-colors uppercase tracking-wider"
           >
             <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-            <span>Back to Selected Work</span>
+            <span>Back to case studies</span>
           </Link>
           <div className="flex items-center gap-3 text-neutral-600">
             <span>CASE STUDY [{projectNumber} / {totalProjects}]</span>

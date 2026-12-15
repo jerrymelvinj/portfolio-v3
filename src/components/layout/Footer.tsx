@@ -18,14 +18,15 @@ const columns = [
   {
     title: "Site",
     links: [
-      { label: "Work", href: "/#work" },
-      { label: "About", href: "/#about" },
+      { label: "Case studies", href: "/case-studies" },
+      { label: "My story", href: "/#about" },
       { label: "Resources", href: "/resources" },
       { label: "Writing", href: "/blog" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
-    title: "Elsewhere",
+    title: "Social media",
     links: [
       { label: "LinkedIn", href: siteConfig.socials.linkedin, external: true },
       { label: "GitHub", href: siteConfig.socials.github, external: true },
@@ -122,10 +123,17 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-6 sm:flex-row sm:items-center">
-          <p className="smp-caption">
-            © {siteConfig.copyrightYear} {siteConfig.name} · All rights reserved
-          </p>
+        {/* Plain-language summary for search and AI answer engines: who, where, what, and how to reach me. */}
+        <p className="mt-12 max-w-3xl text-body-sm text-neutral-700">
+          I&apos;m Jerry Melvin J, a product designer in Bengaluru, India. I design e-commerce journeys (product
+          listing and product pages, cart, checkout and payment) and build the front-end in React, Next.js and
+          Tailwind CSS. My work includes the OMRON Healthcare brandshop, passwordless sign-in for older shoppers,
+          address capture for UAE e-commerce, and accessible design systems in Figma mapped to code with design
+          tokens. Read the <Link href="/case-studies" className="underline underline-offset-4">case studies</Link>{" "}
+          or <Link href="/contact" className="underline underline-offset-4">get in touch</Link>.
+        </p>
+
+        <div className="mt-10 flex flex-col items-center gap-4 border-t border-hairline pt-6 text-center">
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -134,6 +142,9 @@ export function Footer() {
             Back to top
             <ArrowUp className="h-4 w-4" aria-hidden />
           </button>
+          <p className="smp-caption">
+            © {siteConfig.copyrightYear} {siteConfig.name} · All rights reserved
+          </p>
         </div>
       </div>
     </footer>

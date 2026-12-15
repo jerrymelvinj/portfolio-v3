@@ -40,11 +40,13 @@ export function Capabilities() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={reduce ? { duration: 0 } : { duration: 0.5, delay: (idx % 3) * 0.06 }}
-                className="flex flex-col justify-between rounded-lg bg-surface-soft p-6 md:p-8"
+                // Hover: lift the card, warm the block colour, invert the icon chip. Reduced motion keeps colour only.
+                whileHover={reduce ? undefined : { y: -6, transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] } }}
+                className="group flex flex-col justify-between rounded-lg bg-surface-soft p-6 ring-1 ring-transparent transition-[background-color,box-shadow] duration-300 hover:bg-block-lime hover:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.35)] hover:ring-ink/10 md:p-8"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-canvas">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-canvas transition-[background-color,color,transform] duration-300 group-hover:-rotate-6 group-hover:bg-ink group-hover:text-canvas motion-reduce:group-hover:rotate-0">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="smp-caption">{String(idx + 1).padStart(2, "0")} · {cap.category}</span>

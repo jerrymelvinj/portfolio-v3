@@ -24,7 +24,7 @@ export function Philosophy() {
         <div className="smp-block bg-block-cream">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="smp-eyebrow mb-6">About · {siteConfig.location}</p>
+              <p className="smp-eyebrow mb-6">My story · {siteConfig.location}</p>
               <blockquote className="text-[30px] font-book leading-[1.15] tracking-[-0.6px] md:text-[44px]">
                 &ldquo;I don&apos;t always know where a design is going when I start. Somewhere in the middle, it
                 finds its shape. That&apos;s the part I live for.&rdquo;

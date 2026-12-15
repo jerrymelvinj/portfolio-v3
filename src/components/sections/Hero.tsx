@@ -32,22 +32,25 @@ export function Hero() {
               Product Designer — Bengaluru, India
             </motion.p>
 
+            {/* H1 carries the search intent and is capped at two lines on desktop. */}
             <motion.h1
               {...fade(0.08)}
-              className="text-[44px] font-book leading-[1.02] tracking-[-1px] sm:text-display-lg md:text-display-xl"
+              // Sized per breakpoint so each line fits its column: exactly two lines from 640px up.
+              className="text-[34px] font-book leading-[1.05] tracking-[-0.8px] sm:text-[40px] md:text-[48px] lg:text-[44px] xl:text-[56px]"
             >
-              Hi, I&apos;m <span className="whitespace-nowrap">Jerry Melvin J.</span>{" "}
-              <span className="block">I design complex digital products.</span>
+              <span className="block sm:whitespace-nowrap">E-commerce product designer</span>{" "}
+              <span className="block sm:whitespace-nowrap">who ships the front-end.</span>
             </motion.h1>
 
             <motion.p {...fade(0.18)} className="mt-8 max-w-2xl text-body-lg md:text-subhead">
-              I untangle e-commerce journeys — from product listing to payment — and build the design
-              systems and front-end code that keep them simple.
+              Hi, I&apos;m <span className="whitespace-nowrap">Jerry Melvin J.</span> I untangle e-commerce
+              journeys — from product listing to payment — and build the design systems and front-end code
+              that keep them simple.
             </motion.p>
 
             <motion.div {...fade(0.26)} className="mt-10 flex flex-wrap gap-3">
               <Link href="/#work" className="smp-btn-primary">
-                See selected work
+                See case studies
                 <ArrowDown className="h-4 w-4" aria-hidden />
               </Link>
               <Link href="/resources" className="smp-btn-secondary">

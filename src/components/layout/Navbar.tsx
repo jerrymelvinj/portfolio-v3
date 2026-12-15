@@ -9,8 +9,8 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
+  { href: "/case-studies", label: "Case studies", match: "/case-studies" },
+  { href: "/#about", label: "My story" },
   { href: "/resources", label: "Resources", match: "/resources" },
   { href: "/blog", label: "Writing", match: "/blog" },
 ];
@@ -68,9 +68,13 @@ export function Navbar() {
               </Link>
             );
           })}
-          <a href={siteConfig.socials.email} className="smp-btn-primary ml-3 !min-h-[40px] !px-5 !py-2 !text-body-sm">
-            Let&apos;s talk
-          </a>
+          <Link
+            href="/contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            className="smp-btn-primary ml-3 !min-h-[40px] !px-5 !py-2 !text-body-sm"
+          >
+            Contact
+          </Link>
         </nav>
 
         <button
@@ -98,9 +102,9 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <a href={siteConfig.socials.email} className="smp-btn-primary mt-3 w-full">
-              Let&apos;s talk
-            </a>
+            <Link href="/contact" onClick={() => setOpen(false)} className="smp-btn-primary mt-3 w-full">
+              Contact
+            </Link>
           </div>
         </nav>
       )}
